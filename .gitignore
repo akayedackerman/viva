@@ -1,0 +1,20 @@
+# Python virtual environments & caching
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local environment secret variables
+.env
+
+# Media assets (audio recordings, demo screen captures)
+*.mp4
+*.wav
+*.mp3
+*.flac
+
+# IDE / Editor configurations
+.idea/
+.vscode/
+.DS_Store
