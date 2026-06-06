@@ -301,6 +301,24 @@ Return JSON:
 # ============================================================
 
 def initialize_session(session_id: str):
+    """
+    Initialize analytics storage for a new speaking session.
+
+    Creates a session statistics dictionary used to track:
+
+    - Conversation turns
+    - Grammar errors
+    - Vocabulary growth
+    - Pronunciation scores
+    - CEFR estimation
+
+    Args:
+        session_id (str):
+            Unique session identifier.
+
+    Returns:
+        None
+    """
 
     session_stats[session_id] = {
         "turns": 0,
@@ -327,6 +345,21 @@ def initialize_session(session_id: str):
 # ============================================================
 
 def calculate_vocabulary_score(sentences):
+
+    """
+    Calculate vocabulary diversity score from user sentences.
+
+    The score is based on the number of unique words used
+    throughout the speaking session.
+
+    Args:
+        sentences (List[str]):
+            Collection of user utterances.
+
+    Returns:
+        int:
+            Vocabulary score ranging from 0 to 100.
+    """
 
     words = []
 
@@ -389,6 +422,25 @@ def update_session_metrics(
     session_id: str,
     user_text: str
 ):
+    """
+    Update learning analytics after a user response.
+
+    Tracks:
+
+    - Conversation count
+    - User sentences
+    - Vocabulary usage
+
+    Args:
+        session_id (str):
+            Active session identifier.
+
+        user_text (str):
+            User's spoken transcript.
+
+    Returns:
+        None
+    """
 
     session_stats[session_id]["turns"] += 1
 
@@ -414,6 +466,33 @@ async def call_conversational_agent(
     user_text: str,
     scenario: str
 ) -> str:
+    """
+    Generate an AI conversation response.
+
+    Maintains dialogue history and adapts behavior
+    according to the selected learning scenario.
+
+    Supported scenarios:
+
+    - Job Interview
+    - Restaurant Ordering
+    - Business Meeting
+    - English Practice
+
+    Args:
+        session_id (str):
+            Active session identifier.
+
+        user_text (str):
+            User input transcript.
+
+        scenario (str):
+            Current speaking scenario.
+
+    Returns:
+        str:
+            AI-generated reply.
+    """
 
     try:
 
@@ -561,6 +640,30 @@ async def call_evaluation_agent(
     session_id: str,
     user_text: str
 ):
+    """
+    Evaluate user language quality.
+
+    Detects:
+
+    - Grammar mistakes
+    - Vocabulary issues
+    - Tense errors
+    - Fluency problems
+
+    Generates correction suggestions and
+    native-speaker alternatives.
+
+    Args:
+        session_id (str):
+            Active session identifier.
+
+        user_text (str):
+            User sentence.
+
+    Returns:
+        dict:
+            Structured evaluation report.
+    """
 
     try:
 
@@ -642,6 +745,26 @@ async def call_evaluation_agent(
 async def estimate_cefr_level(
     session_id: str
 ):
+    """
+    Estimate learner CEFR proficiency level.
+
+    Analyzes recent speaking samples and predicts:
+
+    - A1
+    - A2
+    - B1
+    - B2
+    - C1
+    - C2
+
+    Args:
+        session_id (str):
+            Active session identifier.
+
+    Returns:
+        dict:
+            CEFR level and confidence score.
+    """
 
     try:
 
@@ -722,6 +845,28 @@ async def estimate_cefr_level(
 async def generate_lesson_summary(
     session_id: str
 ):
+    """
+    Generate a comprehensive learning report.
+
+    Produces:
+
+    - CEFR assessment
+    - Grammar score
+    - Fluency score
+    - Vocabulary score
+    - Pronunciation score
+    - Strength analysis
+    - Weakness analysis
+    - Learning recommendations
+
+    Args:
+        session_id (str):
+            Active session identifier.
+
+    Returns:
+        dict:
+            Final lesson summary report.
+    """
 
     try:
 
@@ -830,6 +975,22 @@ def save_session_record(
     username,
     report
 ):
+    """
+    Persist completed session results to SQLite.
+
+    Stores historical learning metrics for
+    future progress visualization.
+
+    Args:
+        username (str):
+            User identifier.
+
+        report (dict):
+            Generated lesson summary.
+
+    Returns:
+        None
+    """
 
     db = SessionLocal()
 
@@ -885,6 +1046,20 @@ def save_session_record(
 def load_user_history(
     username
 ):
+    """
+    Retrieve historical learning sessions.
+
+    Returns previously completed lesson
+    summaries for dashboard visualization.
+
+    Args:
+        username (str):
+            User identifier.
+
+    Returns:
+        List[dict]:
+            Historical learning records.
+    """
 
     db = SessionLocal()
 
@@ -966,6 +1141,29 @@ async def get_history(
 async def websocket_endpoint(
     websocket: WebSocket
 ):
+    """
+    Main real-time communication endpoint.
+
+    Handles:
+
+    - User speech messages
+    - AI conversation responses
+    - Grammar evaluation feedback
+    - CEFR updates
+    - Vocabulary analytics
+    - Lesson summary generation
+    - Session lifecycle management
+
+    Communication is performed through
+    bidirectional WebSocket streaming.
+
+    Args:
+        websocket (WebSocket):
+            Active client connection.
+
+    Returns:
+        None
+    """
 
     await websocket.accept()
 
