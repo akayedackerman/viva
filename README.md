@@ -246,6 +246,12 @@ qiniu-xengineer-ai-speaking-coach
 ├── README.md
 └── .gitignore
 ```
+---
+## Demo Video
+
+🎥 Watch the Demo:
+
+[YouTube Demo Video](https://youtu.be/UO3m2FQ7TRU)
 
 ---
 
