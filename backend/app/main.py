@@ -3,7 +3,10 @@ import json
 import re
 import asyncio
 import uuid
+import random
 from collections import Counter
+from app.database import SessionLocal
+from app.models import SessionRecord
 
 import httpx
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
@@ -14,6 +17,13 @@ from app.config import settings
 
 app = FastAPI(
     title="Qiniu XEngineer AI Oral Practice Engine"
+)
+
+from app.models import Base
+from app.database import engine
+
+Base.metadata.create_all(
+    bind=engine
 )
 
 # ============================================================
@@ -141,7 +151,58 @@ Ask follow-up questions.
 
 Encourage natural discussion.
 """
-                        ''
+
+}
+
+# ============================================================
+# WELCOME MESSAGES
+# ============================================================
+
+WELCOME_MESSAGES = {
+
+    "job interview": [
+
+        "Welcome back. Let's practice your interview skills. Tell me a little about yourself.",
+
+        "Hi there. Ready for an interview challenge? Let's get started.",
+
+        "Great to see you. I'll be your interviewer today. Let's begin.",
+
+        "Welcome. Imagine you're meeting a hiring manager. How would you introduce yourself?"
+    ],
+
+    "ordering food": [
+
+        "Welcome to the restaurant. What can I get for you today?",
+
+        "Hi there. Take a seat and let's place your order.",
+
+        "Good to see you. Are you ready to order something delicious?",
+
+        "Welcome. I'll be your waiter today. What would you like?"
+    ],
+
+    "business meeting": [
+
+        "Welcome to today's meeting. What's on the agenda?",
+
+        "Hello everyone. Let's begin our discussion.",
+
+        "Good to have you here. What topic shall we discuss today?",
+
+        "Welcome. Let's work through today's business objectives together."
+    ],
+
+    "english practice": [
+
+        "Hi! Let's have a friendly English conversation.",
+
+        "Welcome back. What would you like to talk about today?",
+
+        "Great to see you. Let's practice some English together.",
+
+        "Hello! Pick any topic and let's start chatting."
+    ]
 }
 
 # ============================================================
@@ -309,6 +370,17 @@ def get_common_error_types(mistakes):
         for x in counter.most_common(3)
     ]
 
+def get_welcome_message(
+    scenario: str
+):
+
+    messages = WELCOME_MESSAGES.get(
+        scenario,
+        WELCOME_MESSAGES["english practice"]
+    )
+
+    return random.choice(messages)
+
 # ============================================================
 # TRACK USER PERFORMANCE
 # ============================================================
@@ -345,21 +417,85 @@ async def call_conversational_agent(
 
     try:
 
-        if session_id not in session_histories:
+        # ============================================================
+        # INITIAL SESSION
+        # ============================================================
 
+        if session_id not in session_histories:
             scenario_prompt = SCENARIO_PROMPTS.get(
                 scenario,
-                SCENARIO_PROMPTS["job interview"]
+                SCENARIO_PROMPTS["english practice"]
+            )
+
+            welcome_message = get_welcome_message(
+                scenario
             )
 
             session_histories[session_id] = [
                 {
                     "role": "system",
-                    "content": CONVERSATIONAL_SYSTEM_PROMPT.format(
-                        scenario_prompt=scenario_prompt
-                    )
+                    "content":
+                        CONVERSATIONAL_SYSTEM_PROMPT.format(
+                            scenario_prompt=scenario_prompt
+                        )
+                },
+                {
+                    "role": "assistant",
+                    "content": welcome_message
                 }
             ]
+
+            session_stats[
+                session_id
+            ]["scenario"] = scenario
+
+            return welcome_message
+
+        # ============================================================
+        # SCENARIO SWITCH DETECTION
+        # ============================================================
+
+        previous_scenario = session_stats[
+            session_id
+        ].get(
+            "scenario",
+            ""
+        )
+
+        if scenario != previous_scenario:
+            session_stats[
+                session_id
+            ]["scenario"] = scenario
+
+            scenario_prompt = SCENARIO_PROMPTS.get(
+                scenario,
+                SCENARIO_PROMPTS["english practice"]
+            )
+
+            welcome_message = get_welcome_message(
+                scenario
+            )
+
+            session_histories[session_id] = [
+                {
+                    "role": "system",
+                    "content":
+                        CONVERSATIONAL_SYSTEM_PROMPT.format(
+                            scenario_prompt=scenario_prompt
+                        )
+                },
+                {
+                    "role": "assistant",
+                    "content":
+                        welcome_message
+                }
+            ]
+
+            return welcome_message
+
+        # ============================================================
+        # NORMAL CONVERSATION FLOW
+        # ============================================================
 
         update_session_metrics(
             session_id,
@@ -684,8 +820,117 @@ async def generate_lesson_summary(
             "strengths": [],
             "weaknesses": [],
             "recommendations": []
-        } 
-           
+        }
+
+# ============================================================
+# DATABASE HELPERS
+# ============================================================
+
+def save_session_record(
+    username,
+    report
+):
+
+    db = SessionLocal()
+
+    try:
+
+        record = SessionRecord(
+            username=username,
+
+            cefr=report.get(
+                "cefr",
+                {}
+            ).get(
+                "level",
+                "A1"
+            ),
+
+            vocabulary_score=report.get(
+                "vocabulary_score",
+                0
+            ),
+
+            pronunciation_score=report.get(
+                "pronunciation_score",
+                0
+            ),
+
+            grammar_score=report.get(
+                "grammar_score",
+                0
+            ),
+
+            fluency_score=report.get(
+                "fluency_score",
+                0
+            )
+        )
+
+        db.add(record)
+
+        db.commit()
+
+        db.refresh(record)
+
+        print(
+            f"Saved session #{record.id} "
+            f"for {username}"
+        )
+
+    finally:
+
+        db.close()
+
+def load_user_history(
+    username
+):
+
+    db = SessionLocal()
+
+    try:
+
+        sessions = (
+            db.query(
+                SessionRecord
+            )
+            .filter(
+                SessionRecord.username
+                == username
+            )
+            .order_by(
+                SessionRecord.id
+            )
+            .all()
+        )
+
+        return [
+            {
+                "cefr":
+                    s.cefr,
+
+                "vocabulary_score":
+                    s.vocabulary_score,
+
+                "pronunciation_score":
+                    s.pronunciation_score,
+
+                "grammar_score":
+                    s.grammar_score,
+
+                "fluency_score":
+                    s.fluency_score,
+
+                "created_at":
+                    str(s.created_at)
+            }
+            for s in sessions
+        ]
+
+    finally:
+
+        db.close()
+
 # ============================================================
 # HEALTH CHECK
 # ============================================================
@@ -699,6 +944,19 @@ async def health_check():
         "model": settings.AI_MODEL_NAME
     }
 
+# ============================================================
+# History API
+# ============================================================
+
+@app.get(
+    "/history/{username}"
+)
+async def get_history(
+    username: str
+):
+    return load_user_history(
+        username
+    )
 
 # ============================================================
 # WEBSOCKET
@@ -733,6 +991,23 @@ async def websocket_endpoint(
             payload = json.loads(
                 data
             )
+            username = (
+                    payload.get(
+                        "username",
+                        ""
+                    ).strip()
+                    or "guest"
+            )
+
+            if (
+                    "username"
+                    not in session_stats[
+                session_id
+            ]
+            ):
+                session_stats[
+                    session_id
+                ]["username"] = username
             if payload.get(
                     "action"
             ) == "end_session":
@@ -740,6 +1015,14 @@ async def websocket_endpoint(
                     await generate_lesson_summary(
                         session_id
                     )
+                )
+                save_session_record(
+                    username=
+                    session_stats[
+                        session_id
+                    ]["username"],
+
+                    report=summary
                 )
 
                 await websocket.send_json(
@@ -751,8 +1034,8 @@ async def websocket_endpoint(
                             summary
                     }
                 )
-
-                continue
+                await websocket.close()
+                break
 
             user_input = (
                 payload.get(
@@ -766,41 +1049,21 @@ async def websocket_endpoint(
                 "job interview"
             )
 
-            # =====================================
-            # SCENARIO SWITCH DETECTION
-            # =====================================
-
-            previous_scenario = session_stats[
-                session_id
-            ].get(
-                "scenario",
-                ""
-            )
-
-            if scenario != previous_scenario:
-                print(
-                    f"Scenario changed: "
-                    f"{previous_scenario} -> {scenario}"
+            if not user_input:
+                ai_reply = await call_conversational_agent(
+                    session_id,
+                    "",
+                    scenario
                 )
 
-                session_stats[
-                    session_id
-                ]["scenario"] = scenario
-
-                scenario_prompt = SCENARIO_PROMPTS.get(
-                    scenario,
-                    SCENARIO_PROMPTS["job interview"]
-                )
-
-                session_histories[session_id] = [
+                await websocket.send_json(
                     {
-                        "role": "system",
-                        "content":
-                            CONVERSATIONAL_SYSTEM_PROMPT.format(
-                                scenario_prompt=scenario_prompt
-                            )
+                        "type": "conversation_reply",
+                        "text": ai_reply
                     }
-                ]
+                )
+
+                continue
 
             confidence = float(
                 payload.get(
@@ -818,9 +1081,6 @@ async def websocket_endpoint(
             ]["pronunciation_scores"].append(
                 pronunciation_score
             )
-
-            if not user_input:
-                continue
 
             print(
                 f"📌 [{session_id}] "
@@ -886,24 +1146,38 @@ async def websocket_endpoint(
                     evaluation_result
                 }
             )
-            scores = session_stats[
-                session_id
-            ]["pronunciation_scores"]
-
-            pronunciation_avg = 0
-
-            if scores:
-                pronunciation_avg = int(
-                    sum(scores) / len(scores)
-                )
 
             # =====================================
-            # UPDATE CEFR FIRST
+            # CURRENT TURN COUNT
             # =====================================
 
             turns = session_stats[
                 session_id
             ]["turns"]
+
+            # =====================================
+            # PERIODIC CEFR UPDATE FIRST
+            # =====================================
+
+            if (
+                    settings.ENABLE_CEFR_SCORING
+                    and turns % 5 == 0
+            ):
+                cefr_result = (
+                    await estimate_cefr_level(
+                        session_id
+                    )
+                )
+
+                await websocket.send_json(
+                    {
+                        "type":
+                            "cefr_update",
+
+                        "data":
+                            cefr_result
+                    }
+                )
 
             # =====================================
             # ANALYTICS
@@ -955,43 +1229,13 @@ async def websocket_endpoint(
             )
 
             # =====================================
-            # PERIODIC CEFR UPDATE
-            # =====================================
-
-            turns = session_stats[
-                session_id
-            ]["turns"]
-
-            if (
-                settings.ENABLE_CEFR_SCORING
-                and turns % 5 == 0
-            ):
-
-                cefr_result = (
-                    await estimate_cefr_level(
-                        session_id
-                    )
-                )
-
-                await websocket.send_json(
-                    {
-                        "type":
-                        "cefr_update",
-
-                        "data":
-                        cefr_result
-                    }
-                )
-
-            # =====================================
             # PERIODIC VOCAB SCORE
             # =====================================
 
             if (
-                settings.ENABLE_VOCAB_ANALYSIS
-                and turns % 5 == 0
+                    settings.ENABLE_VOCAB_ANALYSIS
+                    and turns % 5 == 0
             ):
-
                 vocab_score = (
                     calculate_vocabulary_score(
                         session_stats[
@@ -1003,13 +1247,13 @@ async def websocket_endpoint(
                 await websocket.send_json(
                     {
                         "type":
-                        "vocabulary_update",
+                            "vocabulary_update",
 
                         "data":
-                        {
-                            "score":
-                            vocab_score
-                        }
+                            {
+                                "score":
+                                    vocab_score
+                            }
                     }
                 )
 
@@ -1018,14 +1262,13 @@ async def websocket_endpoint(
             # =====================================
 
             if (
-                settings.ENABLE_LESSON_SUMMARY
-                and turns
-                >= settings.SUMMARY_TRIGGER_TURNS
-                and turns %
-                settings.SUMMARY_TRIGGER_TURNS
-                == 0
+                    settings.ENABLE_LESSON_SUMMARY
+                    and turns
+                    >= settings.SUMMARY_TRIGGER_TURNS
+                    and turns %
+                    settings.SUMMARY_TRIGGER_TURNS
+                    == 0
             ):
-
                 summary = (
                     await generate_lesson_summary(
                         session_id
@@ -1035,10 +1278,10 @@ async def websocket_endpoint(
                 await websocket.send_json(
                     {
                         "type":
-                        "lesson_summary",
+                            "lesson_summary",
 
                         "data":
-                        summary
+                            summary
                     }
                 )
 
