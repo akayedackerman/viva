@@ -13,7 +13,7 @@ __pycache__/
 *.wav
 *.mp3
 *.flac
-
+backend/users.db
 # IDE / Editor configurations
 .idea/
 .vscode/
