@@ -6,7 +6,6 @@ __pycache__/
 .pytest_cache/
 
 # Local environment secret variables
-.env
 
 # Media assets (audio recordings, demo screen captures)
 *.mp4
