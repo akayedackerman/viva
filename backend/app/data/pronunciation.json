@@ -1,0 +1,71 @@
+{
+ "sentence": {
+  "base": 12.62293,
+  "weights": {
+   "log": 0.02259,
+   "prob": -7.39327,
+   "clear": 3.63747,
+   "lost": 0.2762,
+   "peak_log": 0.69245,
+   "worst_word": 0.08738,
+   "worst": 0.27622
+  }
+ },
+ "word": {
+  "base": 11.32973,
+  "weights": {
+   "log": 0.275,
+   "log_capped": -0.76961,
+   "worst": 0.2612,
+   "peak_log": 0.66286,
+   "prob": 0.07883,
+   "peak_prob": -1.54875,
+   "lost": 0.57638
+  }
+ },
+ "spoken": {
+  "base": 5.55605,
+  "weights": {
+   "log": -0.43256,
+   "prob": 1.93621,
+   "clear": 0.0095,
+   "lost": -1.51292,
+   "peak_log": 0.29594,
+   "worst_word": -0.16031,
+   "worst": 0.06471,
+   "sure": -0.40698,
+   "least_sure": 2.05101
+  }
+ },
+ "doubtful_below": 6.63,
+ "measured": {
+  "data": "speechocean762 (OpenSLR 101), Mandarin speakers",
+  "train_sentences": 600,
+  "test_sentences": 600,
+  "test_speakers": 125,
+  "sentence_correlation": 0.623,
+  "sentence_correlation_95": [
+   0.54,
+   0.69
+  ],
+  "speaker_correlation": 0.788,
+  "speakers_with_5_sentences": 58,
+  "average_error_of_10": 0.9,
+  "average_error_if_always_guessing_the_mean": 1.12,
+  "word_correlation": 0.417,
+  "test_words": 3743,
+  "flagged_words_that_experts_also_marked_down": 0.5,
+  "weak_words_found": 0.1,
+  "when_the_app_must_recognise_the_words": {
+   "train_sentences": 300,
+   "test_sentences": 300,
+   "correlation": 0.547,
+   "correlation_95": [
+    0.44,
+    0.64
+   ],
+   "without_recogniser_confidence": 0.386,
+   "same_sentences_with_known_words": 0.574
+  }
+ }
+}

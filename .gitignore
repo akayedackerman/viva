@@ -1,21 +1,34 @@
-# Python virtual environments & caching
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
 venv/
 .venv/
 __pycache__/
 *.pyc
 .pytest_cache/
 
-# Local environment secret variables
+# Local data
+*.db
 
-# Media assets (audio recordings, demo screen captures)
+# Frontend
+node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+
+# Media
 *.mp4
 *.wav
 *.mp3
 *.flac
-backend/users.db
-# IDE / Editor configurations
-backend/.env
-.env/
+
+# Editor
 .idea/
 .vscode/
 .DS_Store
+
+# Files that Office keeps while a document is open
+~$*

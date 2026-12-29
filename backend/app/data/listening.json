@@ -1,0 +1,337 @@
+[
+ {
+  "id": "pottery",
+  "kind": "conversation",
+  "title": {
+   "en": "Joining a pottery class",
+   "zh": "报名陶艺课"
+  },
+  "lines": [
+   [
+    "examiner",
+    "Good morning, Riverside Community {Centre|Center}. How can I help?"
+   ],
+   [
+    "guest",
+    "Hello. I'd like to join a pottery class. A friend of mine came to one last spring and loved it."
+   ],
+   [
+    "examiner",
+    "Lovely. We have two courses starting next month. The advanced group meets on Thursdays, and the one for beginners is on Tuesdays."
+   ],
+   [
+    "guest",
+    "I've never tried it before, so I'd better be a beginner. Is it still at seven o'clock?"
+   ],
+   [
+    "examiner",
+    "It used to be, but people wanted to get home earlier, so now we begin at half past six."
+   ],
+   [
+    "guest",
+    "That suits me. And how long does the course last?"
+   ],
+   [
+    "examiner",
+    "The advanced one is twelve weeks. Yours is eight weeks, with one class a week."
+   ],
+   [
+    "guest",
+    "What does it cost? I'm a student, if that helps."
+   ],
+   [
+    "examiner",
+    "It does. The full price is ninety-five {pounds|dollars}, but students pay seventy-two {pounds|dollars}."
+   ],
+   [
+    "guest",
+    "Great. Should I buy any tools?"
+   ],
+   [
+    "examiner",
+    "No, we have plenty of tools and clay. Just bring an old shirt, because it does get messy."
+   ],
+   [
+    "guest",
+    "And where is the studio? My friend said it was next to the café."
+   ],
+   [
+    "examiner",
+    "It was, but we moved it in the summer. Now you'll find it behind the library."
+   ],
+   [
+    "guest",
+    "Got it. Can I book now?"
+   ],
+   [
+    "examiner",
+    "Of course. What's your surname?"
+   ],
+   [
+    "guest",
+    "It's Halden. That's H, A, L, D, E, N."
+   ],
+   [
+    "examiner",
+    "Thank you. Your booking number is four, one, seven, nine, two."
+   ],
+   [
+    "guest",
+    "Four, one, seven, nine, two. Do I pay now?"
+   ],
+   [
+    "examiner",
+    "You can pay on the first evening. We don't take cash any more, so please bring a card."
+   ],
+   [
+    "guest",
+    "Fine. I was planning to drive. Is there anywhere to park?"
+   ],
+   [
+    "examiner",
+    "I'm afraid the {car park|parking lot} is closed until June. The train station is a long walk away, so I'd come by bus. It stops right outside."
+   ],
+   [
+    "guest",
+    "Perfect. Thanks for your help."
+   ]
+  ],
+  "questions": [
+   {
+    "before": "The beginners' class is on",
+    "after": "",
+    "line": 2,
+    "accepted": [
+     "Tuesdays",
+     "Tuesday"
+    ]
+   },
+   {
+    "before": "It starts at",
+    "after": "",
+    "line": 4,
+    "accepted": [
+     "half past six",
+     "6:30"
+    ]
+   },
+   {
+    "before": "The course lasts",
+    "after": "weeks",
+    "line": 6,
+    "accepted": [
+     "eight",
+     "8 weeks"
+    ]
+   },
+   {
+    "before": "Students pay {£|$}",
+    "after": "",
+    "line": 8,
+    "accepted": [
+     "72",
+     "72 {pounds|dollars}"
+    ]
+   },
+   {
+    "before": "Students should bring an old",
+    "after": "",
+    "line": 10,
+    "accepted": [
+     "shirt",
+     "old shirt"
+    ]
+   },
+   {
+    "before": "The studio is behind the",
+    "after": "",
+    "line": 12,
+    "accepted": [
+     "library"
+    ]
+   },
+   {
+    "before": "Surname:",
+    "after": "",
+    "line": 15,
+    "accepted": [
+     "Halden"
+    ]
+   },
+   {
+    "before": "Booking number:",
+    "after": "",
+    "line": 16,
+    "accepted": [
+     "41792"
+    ]
+   },
+   {
+    "before": "Pay on the first evening by",
+    "after": "",
+    "line": 18,
+    "accepted": [
+     "card",
+     "a card"
+    ]
+   },
+   {
+    "before": "The best way to get there is by",
+    "after": "",
+    "line": 20,
+    "accepted": [
+     "bus",
+     "by bus"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "garden",
+  "kind": "talk",
+  "title": {
+   "en": "Volunteering at a city garden",
+   "zh": "城市花园志愿者说明会"
+  },
+  "lines": [
+   [
+    "guest",
+    "Good afternoon, everyone, and welcome to Marsh Lane Garden. Before you pick up a spade, let me tell you how this place works."
+   ],
+   [
+    "guest",
+    "Most visitors think this was always a park. In fact, for more than sixty years there was a brick factory here."
+   ],
+   [
+    "guest",
+    "When the company closed, the ground lay empty for a long time. Then some local people asked the council if they could plant trees, and that's how the garden began."
+   ],
+   [
+    "guest",
+    "Today about forty thousand people visit us every year. You might guess that June is our busiest month, but it's actually September, when the apples are ready."
+   ],
+   [
+    "guest",
+    "We're open six days a week. We close on Mondays, because we need some quiet time to repair the paths."
+   ],
+   [
+    "guest",
+    "Now, your work. Many new volunteers hope to look after the bees, but everyone starts in the greenhouse. It's warm, it's dry, and it's hard to do much damage there."
+   ],
+   [
+    "guest",
+    "We'll lend you gloves, so please don't buy any. What you do need to bring is a pair of strong boots."
+   ],
+   [
+    "guest",
+    "Each shift lasts three hours, and there's a break of fifteen minutes in the middle for tea."
+   ],
+   [
+    "guest",
+    "One rule matters more than all the others. Please don't leave the water running. The pond by the gate fills up quickly, and then the paths flood."
+   ],
+   [
+    "guest",
+    "If you feel unwell, go straight to the office. It's the small building with the green door. The blue door is only a cupboard."
+   ],
+   [
+    "guest",
+    "After ten shifts we'll give you a certificate, and several volunteers have told us it helped them to find a job."
+   ],
+   [
+    "guest",
+    "Right, let's have a look round. Follow me, and be careful on the steps."
+   ]
+  ],
+  "questions": [
+   {
+    "before": "The site used to be a brick",
+    "after": "",
+    "line": 1,
+    "accepted": [
+     "factory",
+     "brick factory"
+    ]
+   },
+   {
+    "before": "Local people first wanted to plant",
+    "after": "",
+    "line": 2,
+    "accepted": [
+     "trees",
+     "tree"
+    ]
+   },
+   {
+    "before": "The busiest month is",
+    "after": "",
+    "line": 3,
+    "accepted": [
+     "September"
+    ]
+   },
+   {
+    "before": "The garden is closed on",
+    "after": "",
+    "line": 4,
+    "accepted": [
+     "Mondays",
+     "Monday"
+    ]
+   },
+   {
+    "before": "New volunteers start in the",
+    "after": "",
+    "line": 5,
+    "accepted": [
+     "greenhouse",
+     "green house"
+    ]
+   },
+   {
+    "before": "Volunteers should bring their own",
+    "after": "",
+    "line": 6,
+    "accepted": [
+     "boots",
+     "strong boots"
+    ]
+   },
+   {
+    "before": "The tea break lasts",
+    "after": "minutes",
+    "line": 7,
+    "accepted": [
+     "fifteen",
+     "15 minutes"
+    ]
+   },
+   {
+    "before": "The most important rule is about",
+    "after": "",
+    "line": 8,
+    "accepted": [
+     "water",
+     "running water"
+    ]
+   },
+   {
+    "before": "The office has a",
+    "after": "door",
+    "line": 9,
+    "accepted": [
+     "green",
+     "green door"
+    ]
+   },
+   {
+    "before": "After ten shifts, volunteers get a",
+    "after": "",
+    "line": 10,
+    "accepted": [
+     "certificate"
+    ]
+   }
+  ]
+ }
+]
