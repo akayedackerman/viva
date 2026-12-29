@@ -1,600 +1,279 @@
-# AI English Speaking Coach
+<div align="center">
 
-An AI-powered English speaking practice platform developed for the Qiniu × XEngineer Summer Bootcamp.
+<img src="frontend/public/icon.svg" width="88" alt="Viva logo">
 
-The system provides real-time English conversation practice, grammar correction, vocabulary analysis, pronunciation confidence tracking, CEFR assessment, and personalized lesson summaries through an interactive voice-based learning experience.
+# Viva 开口
 
----
+**Speak up. Your examiner lives on your own computer.**
+
+Offline AI practice for spoken English and IELTS-style tests: speaking, pronunciation, listening,
+reading, writing and interviews, in Chinese and English.
+
+![Runs offline](https://img.shields.io/badge/AI-runs_offline-0C7560)
+![Chinese and English](https://img.shields.io/badge/interface-中文_|_English-0C7560)
+![Accents](https://img.shields.io/badge/voices-US_|_UK-0C7560)
+![Python 3.13](https://img.shields.io/badge/Python-3.13-14323A)
+![React 19](https://img.shields.io/badge/React-19-14323A)
+
+English · [简体中文](README.zh-CN.md)
+
+[Features](#features) · [Accuracy](#how-accurate-is-it) · [Privacy](#privacy) · [Run it](#run-it) · [How it works](#how-it-works)
+
+<img src="docs/images/home-en.jpg" width="900" alt="The home page of Viva">
+
+</div>
+
+## Why Viva
+
+| The problem | What Viva does |
+| --- | --- |
+| Many learners have nobody to practise speaking with | An examiner listens, asks follow-up questions and never gets tired |
+| Most AI tutors need a paid account and send your voice to a server | Everything runs on your computer. Once it is set up, it needs no internet |
+| A score alone does not tell you what to fix | Each comment points to your own words, with a better version and the reason |
+| Many apps always show a score, even a made-up one | When Viva cannot score something, it says so |
+
+## A quick look
+
+| | |
+| :---: | :---: |
+| <img src="docs/images/room.jpg" alt="The exam room, with a question, the time left and the voice line"><br>**The exam room** | <img src="docs/images/report-top.jpg" alt="A speaking report with bands for fluency, vocabulary and grammar"><br>**Your report** |
+| <img src="docs/images/pronunciation.jpg" alt="Ways to practise pronunciation"><br>**Pronunciation** | <img src="docs/images/paper.jpg" alt="A reading exercise written by the AI, in the exam layout"><br>**A reading test written by the AI** |
+| <img src="docs/images/interviews.jpg" alt="Eight kinds of interview"><br>**Interviews** | <img src="docs/images/ranks.jpg" alt="Ranks, from Newcomer to Legend"><br>**Levels and ranks** |
+
+*The learner in the report picture is a synthetic voice. The report is what the app gave it.*
 
 ## Features
 
-### Scenario-Based Conversation
+### 🎙️ Speaking
 
-Users can practice English in realistic situations:
+- The full three-part test, or one part at a time, with four levels of difficulty.
+- Part 2 has a cue card, a minute to prepare and a place for notes. In Part 3 up to two of the
+  examiner's questions react to what you said.
+- 12 original topic sets, or a new topic written by the AI.
+- Free conversation: a job interview, a restaurant, a meeting or a chat.
+- A report with bands for fluency, vocabulary and grammar, and pronunciation out of 10. Pauses, mistakes
+  and strong phrases are marked on the line of your voice. Print it or save it as a PDF.
+- If the connection drops or the computer sleeps, the examiner waits until you press Continue.
 
-- Technical Job Interview
-- Restaurant Ordering
-- Business Meeting
-- General English Conversation
+### 🗣️ Pronunciation
 
-The AI dynamically adapts its responses according to the selected scenario.
+- **My weak sounds**: words and sentences chosen from the sounds you miss most
+- **Words** and **sentences**: hear it, say it, see which sounds to fix
+- **Hear the difference**: ship or sheep?
+- **Say the difference**: say one of two similar words and see which one was understood
+- **Word stress**, **tongue twisters** and **your own text**
+- A chart of every sound, with how to make it and how well you say it
 
----
+### 📚 Listening, reading and writing
 
-### Real-Time Voice Interaction
+- New exercises whenever you want. You choose the difficulty, the length and the time limit.
+- The AI answers its own questions a second time without seeing the first answers. Questions that fail
+  are thrown away. This usually takes about a minute, and the next exercise is prepared while you work.
+- Gap filling, true / false / not given, multiple choice, matching and more.
+- Essays, letters and reports, with a band, corrections and advice.
+- Two original recordings that you can answer **by voice**: check what was heard before it counts.
+- Your answers and the time left are saved. When you come back to a test, it stays paused at the exact
+  second until you press play.
 
-- Browser Speech Recognition
-- Real-Time Speech-to-Text
-- AI-Powered Conversation
-- Text-to-Speech Playback
-- Continuous Voice Practice
+### 📝 Mock tests
 
-Users can communicate naturally without typing.
+- Listening, reading, writing and speaking, laid out like the computer-based exam: a clock, question
+  numbers, review flags, highlighting, notes, text size and colours.
+- Take a paper again exactly as it was, or with the questions mixed.
+- **Viva ships no published test.** It reads papers that you have prepared from books you own, in a
+  private folder on your computer. See [adding your own papers](docs/library.md). A paper that is
+  missing says "Coming soon".
 
----
+### 💼 Interviews and self-introductions
 
-### Grammar & Expression Correction
+- Job, technical role, internship, university admission, scholarship, student visa, part-time and
+  service jobs, and a tough panel. Type a role to get questions made for it.
+- Self-introductions for a class or club, an interview, a university, a conference or a presentation, in
+  30 seconds, one minute or two, with steps, useful phrases and an example.
+- Every answer gets its own advice.
 
-Each user response is automatically evaluated.
+### 🏆 Progress that keeps you going
 
-The system provides:
+- **Notebook**: your mistakes and new words come back until you know them. Look a word up, or say a
+  corrected sentence again.
+- **Progress** for each skill, and every past result.
+- **Levels 1 to 100** with 11 ranks, each with its own picture, frame, title and perk. Level 100 takes more
+  than 400 days even at the daily limit.
+- **41 achievements**, daily and weekly goals, streaks and shields.
+- **Hard to cheat**: only the server gives points, and rushed, blank, guessed or repeated work earns none.
+- **Buddy** suggests a break or cheers you on, never during a timed test or a recording.
 
-- Grammar Corrections
-- Vocabulary Improvements
-- Native-Speaker Alternatives
-- Error Explanations
+### 👤 Guests and profiles
 
-Example:
+- Guests can open every page and try each test for one minute a day. After signing up they go on with
+  the same answers.
+- A profile has a username, an email and a password, a recovery code and a picture. It stays on this
+  computer. You can download your data or delete it.
 
-**User**
+### 🔑 Your own AI (optional)
 
-```text
-I have went to company yesterday.
+- Works with Gemini, OpenAI, Claude, DeepSeek, Qwen and OpenRouter. The service writes exercises,
+  questions, explanations and advice.
+- Marks always come from the built-in AI, so they stay comparable.
+- The key is encrypted by Windows and never shown again. While this is on, the **text** of your
+  answers goes to that service. Your voice never does.
+- So far this was tested only with a stand-in, not with the real services.
+
+<details>
+<summary>See this page</summary>
+
+![The page for your own AI service](docs/images/own-ai.jpg)
+
+</details>
+
+### ✨ Everywhere in the app
+
+- Chinese and English on every page, and a switch between US and UK English for voices and spelling.
+- Light and dark, lively animation, and sounds that you can turn off and that stay silent while you
+  record. Animation is reduced if your system asks for it.
+- Works with a keyboard and on narrow windows.
+
+<img src="docs/images/phone.jpg" width="240" alt="The home page in a narrow window">
+
+## How accurate is it?
+
+Measured on one laptop. The full tables and limits are in [docs/accuracy.md](docs/accuracy.md).
+
+| What | Result |
+| --- | --- |
+| Pronunciation of sentences read aloud, 125 speakers not used for tuning | correlation with expert scores **0.62** (1 = perfect) |
+| Essays, 53 with a published band | **0.52** bands away on average; 77% within half a band |
+| "Say the difference", speakers the app had never heard | right **95%** of the time; it says "can't tell" about 1 time in 10 |
+| Speaking bands | **not measured**: we have no recordings with official scores |
+
+Corrections can be wrong now and then. Every band is a practice estimate made by AI, not an official score.
+
+## Privacy
+
+- Your voice stays in memory and is dropped after marking.
+- Results are kept in one folder on your computer. The app listens only on `127.0.0.1`.
+- Nothing goes to the internet unless you switch on your own AI service.
+
+## Run it
+
+There is no installer yet, so this takes a few steps. Tested on Windows 11 with Python 3.13, Node 26, a
+Ryzen 7 6800H and an RTX 3050 (4 GB). It has not been tested without a graphics card. Allow about 9 GB of disk space.
+
+<details>
+<summary><b>1. Get the models</b></summary>
+
+Make a folder, for example `D:\viva-models`, with these files:
+
+| File in the folder | From |
+| --- | --- |
+| `whisper-small.en\` `model.bin`, `config.json`, `tokenizer.json`, `vocabulary.txt` | [Systran/faster-whisper-small.en](https://huggingface.co/Systran/faster-whisper-small.en) |
+| `phonemes\` `model_int8.onnx`, `config.json`, `vocab.json`, `preprocessor_config.json`, `tokenizer_config.json` | [wav2vec2-lv-60-espeak-cv-ft-ONNX](https://huggingface.co/onnx-community/wav2vec2-lv-60-espeak-cv-ft-ONNX) (the model is in its `onnx` folder) |
+| `kokoro\` `kokoro-v1.0.int8.onnx`, `voices-v1.0.bin` | [kokoro-onnx, model-files-v1.1](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1) |
+
+Install [Ollama](https://ollama.com/download). Viva runs it on its own port with its own model folder, so
+fetch the language model the same way. In one PowerShell window:
+
+```powershell
+$env:OLLAMA_HOST = "127.0.0.1:11435"; $env:OLLAMA_MODELS = "D:\viva-models\ollama-models"; ollama serve
 ```
 
-**Correction**
+In a second one, and close both afterwards:
 
-```text
-I went to the company yesterday.
+```powershell
+$env:OLLAMA_HOST = "127.0.0.1:11435"; ollama pull qwen3.5:4b
 ```
 
-**Natural Version**
+</details>
 
-```text
-I visited the company yesterday.
-```
+<details>
+<summary><b>2. Prepare the app (once)</b></summary>
 
----
+From the project folder:
 
-### Pronunciation Confidence Tracking
-
-The browser speech recognition engine provides confidence scores that are tracked throughout the conversation.
-
-Metrics include:
-
-- Current Confidence Score
-- Average Session Confidence
-- Real-Time Pronunciation Analytics
-
----
-
-### CEFR Level Assessment
-
-The platform continuously estimates the learner's English proficiency level:
-
-- A1
-- A2
-- B1
-- B2
-- C1
-- C2
-
-CEFR estimates are updated periodically during practice sessions.
-
----
-
-### Vocabulary Analysis
-
-Vocabulary diversity is measured using:
-
-- Unique Word Count
-- Lexical Diversity
-- Vocabulary Growth
-
-A vocabulary score is generated in real time.
-
----
-
-### Real-Time Analytics Dashboard
-
-The dashboard provides:
-
-- CEFR Level
-- Vocabulary Score
-- Pronunciation Score
-- Conversation Turns
-- Grammar Alerts
-
-allowing users to monitor their progress during practice.
-
----
-
-### Lesson Summary Generation
-
-At the end of a session the platform automatically generates:
-
-- CEFR Assessment
-- Grammar Score
-- Fluency Score
-- Vocabulary Score
-- Pronunciation Score
-- Common Error Types
-- Strengths
-- Weaknesses
-- Personalized Recommendations
-
----
-
-## Innovation Highlights
-
-### Multi-Agent Language Coaching
-
-The system employs multiple specialized AI agents:
-
-- Conversation Agent
-- Grammar Evaluation Agent
-- CEFR Assessment Agent
-- Lesson Summary Agent
-
-Each agent focuses on a specific educational objective, producing more accurate and targeted feedback.
-
----
-
-### Real-Time Feedback Pipeline
-
-User speech is processed through parallel asynchronous tasks:
-
-1. Conversation Generation
-2. Grammar Evaluation
-3. CEFR Assessment
-4. Analytics Update
-
-This architecture reduces latency while maintaining high-quality feedback.
-
----
-
-### Quantifiable Learning Metrics
-
-The platform continuously tracks:
-
-- CEFR Progression
-- Vocabulary Diversity
-- Grammar Mistakes
-- Pronunciation Confidence
-- Conversation Activity
-
-allowing learners to measure improvement objectively.
-
----
-
-## System Architecture
-
-```text
-Browser
-│
-├── Speech Recognition
-├── Text-to-Speech
-├── WebSocket Client
-│
-▼
-FastAPI Backend
-│
-├── Conversation Agent
-├── Grammar Evaluation Agent
-├── CEFR Assessment Agent
-├── Vocabulary Analytics
-└── Lesson Summary Generator
-│
-▼
-LLM [Qwen-Turbo (Alibaba Cloud DashScope)]
-```
-
----
-
-## Technology Stack
-
-### Frontend
-
-- HTML5
-- CSS3
-- JavaScript
-- Web Speech API
-- Speech Synthesis API
-
-### Backend
-
-- Python
-- FastAPI
-- WebSocket
-- AsyncIO
-- HTTPX
-
-### AI Model
-
-- Qwen-Turbo
-- Alibaba Cloud DashScope
-- OpenAI-Compatible API Interface
-
----
-
-## Project Structure
-
-```text
-qiniu-xengineer-ai-speaking-coach
-│
-├── backend
-│   ├── app
-│   │   ├── main.py
-│   │   ├── config.py
-│   │   └── __init__.py
-│   │
-│   └── requirements.txt
-│
-├── frontend
-│   └── index.html
-│
-├── README.md
-└── .gitignore
-```
----
-## Demo Video
-
-🎥 Watch the Demo:
-
-[YouTube Demo Video](https://youtu.be/UO3m2FQ7TRU)
-
----
-
-## Environment Variables
-
-Create a `.env` file inside the backend directory.
-
-```env
-AI_API_KEY=your_dashscope_api_key
-
-AI_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
-
-AI_MODEL_NAME=qwen-turbo
-
-PORT=8000
-
-MAX_HISTORY_MESSAGES=20
-
-ENABLE_CEFR_SCORING=true
-
-ENABLE_VOCAB_ANALYSIS=true
-
-ENABLE_LESSON_SUMMARY=true
-
-SUMMARY_TRIGGER_TURNS=10
-```
-
----
-
-## Installation
-
-### Backend
-
-```bash
+```powershell
 cd backend
-
-pip install -r requirements.txt
-
-uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+python -m venv venv
+.\venv\Scripts\python -m pip install -r requirements.txt onnx
+.\venv\Scripts\python tools\fast_convs.py D:\viva-models\phonemes\model_int8.onnx D:\viva-models\phonemes\model.onnx
+.\venv\Scripts\python tools\fast_convs.py D:\viva-models\kokoro\kokoro-v1.0.int8.onnx D:\viva-models\kokoro\kokoro.onnx
+cd ..\frontend
+npm ci
+npm run build
 ```
 
-### Frontend
+The two `fast_convs.py` lines make the models faster on ordinary processors.
 
-Open:
+</details>
 
-```text
-frontend/index.html
+**3. Start it.** From the `backend` folder:
+
+```powershell
+$env:VIVA_MODELS = "D:\viva-models"; .\venv\Scripts\python -m app
 ```
 
-using:
-
-- Google Chrome
-- Microsoft Edge
-
----
-
-## Usage
-
-1. Start the FastAPI server.
-2. Open the frontend page.
-3. Select a practice scenario.
-4. Click Start Speaking.
-5. Practice English through voice interaction.
-6. Review real-time feedback.
-7. Monitor analytics and CEFR progression.
-8. End the session and receive a lesson summary.
-
----
-
-## Future Improvements
-
-- Advanced Pronunciation Scoring Models
-- AI Fluency Assessment
-- Multi-Language Support
-- Personalized Learning Plans
-- Historical Progress Tracking
-- Mobile Application Support
-- Speech Emotion Analysis
-
----
-
-## Competition Information
-
-Project Name:
-
-**AI English Speaking Coach**
-
-Developed For:
-
-**Qiniu × XEngineer Summer Bootcamp**
-
-Challenge Topic:
-
-**AI English Speaking Practice Assistant**
-
-Core Capabilities:
-
-- Real-Time Voice Conversation
-- Grammar Correction
-- Vocabulary Analysis
-- Pronunciation Confidence Tracking
-- CEFR Assessment
-- Lesson Summary Generation
-- Scenario-Based English Practice
-
-Architecture:
-
-**Multi-Agent English Coaching System powered by LLM**
-
-AI Model:
-
-**Qwen-Turbo (Alibaba Cloud DashScope)**
-
----
-
-
-# 中文介绍（Chinese Version）
-
-## AI 英语口语陪练系统
-
-本项目是为 **七牛云 × XEngineer 夏季实训营** 开发的 AI 英语口语练习平台。
-
-系统结合语音识别、大语言模型、多智能体协同分析和实时学习反馈，为用户提供沉浸式英语口语训练体验。
-
----
-
-## 核心功能
-
-### 场景化英语对话
-
-支持多种真实场景：
-
-- 技术面试（Technical Interview）
-- 餐厅点餐（Restaurant Ordering）
-- 商务会议（Business Meeting）
-- 日常英语交流（General English Conversation）
-
-AI 会根据用户选择的场景动态调整对话内容。
-
----
-
-### 实时语音交互
-
-支持：
-
-- 实时语音识别（Speech-to-Text）
-- AI 对话生成
-- 文本转语音（Text-to-Speech）
-- 连续口语练习
-
-用户无需手动输入即可完成完整对话训练。
-
----
-
-### 语法与表达纠错
-
-系统会实时分析用户表达，并提供：
-
-- 语法纠错
-- 词汇优化建议
-- 更自然的母语表达
-- 错误原因解释
-
-帮助用户快速提升英语表达能力。
-
----
-
-### 发音置信度分析
-
-基于浏览器语音识别结果计算：
-
-- 当前发音置信度
-- 平均发音分数
-- 会话级发音表现
-
-帮助用户了解自身口语清晰度。
-
----
-
-### CEFR 英语等级评估
-
-系统能够动态估计用户英语水平：
-
-- A1
-- A2
-- B1
-- B2
-- C1
-- C2
-
-并在练习过程中持续更新。
-
----
-
-### 词汇量分析
-
-系统实时统计：
-
-- 词汇丰富度
-- 唯一词数量
-- 词汇增长趋势
-
-生成量化词汇评分。
-
----
-
-### 实时学习数据面板
-
-展示：
-
-- CEFR 等级
-- 词汇得分
-- 发音得分
-- 对话轮次
-- 语法错误次数
-
-帮助用户实时掌握学习状态。
-
----
-
-### 课程总结报告
-
-练习结束后自动生成：
-
-- CEFR 水平评估
-- 语法得分
-- 流利度得分
-- 词汇得分
-- 发音得分
-- 常见错误分析
-- 优势总结
-- 改进建议
-
----
-
-## 项目亮点
-
-### 多智能体英语学习系统
-
-项目采用多智能体架构：
-
-- Conversation Agent（对话智能体）
-- Grammar Evaluation Agent（语法评测智能体）
-- CEFR Assessment Agent（等级评估智能体）
-- Lesson Summary Agent（课程总结智能体）
-
-不同智能体分别负责对话、纠错、评测和总结任务，提高反馈质量与准确性。
-
----
-
-### 低延迟实时反馈
-
-系统通过异步并行处理实现：
-
-1. 对话生成
-2. 语法分析
-3. CEFR评估
-4. 学习数据更新
-
-保证实时性与交互流畅度。
-
----
-
-### 可量化学习指标
-
-持续跟踪：
-
-- 英语等级成长
-- 词汇增长
-- 语法错误率
-- 发音表现
-- 对话活跃度
-
-帮助用户科学评估学习成果。
-
----
-
-## 系统架构
-
-```text
-浏览器前端
-│
-├── Speech Recognition
-├── Text-to-Speech
-├── WebSocket Client
-│
-▼
-FastAPI 后端
-│
-├── Conversation Agent
-├── Grammar Evaluation Agent
-├── CEFR Assessment Agent
-├── Vocabulary Analytics
-└── Lesson Summary Generator
-│
-▼
-LLM [Qwen-Turbo（阿里云 DashScope）]
+Open <http://127.0.0.1:8750>. The voices and models take about 20 seconds to load.
+
+To look around without any models, run `.\venv\Scripts\python tools\simulated_server.py`. Its voices and
+scores are made up, and a yellow bar says so.
+
+## How it works
+
+```mermaid
+flowchart LR
+  A[Browser page<br>React, TypeScript] <-->|sound, answers| B[Server on 127.0.0.1<br>FastAPI]
+  B --> C[Speech recognition<br>Whisper small.en]
+  B --> D[Sounds of speech<br>wav2vec2 phonemes]
+  B --> E[Examiner's voice<br>Kokoro, US and UK]
+  B --> F[Language model<br>Qwen 3.5 4B on Ollama]
+  B --> G[(SQLite<br>profiles and results)]
 ```
 
----
+For a band, the model weighs every score from 1 to 9 and the app uses the weighted average, which is
+steadier than one guess. Pauses, speed and repeats are measured in the sound and change fluency only.
+Praise must quote words you really said, and every correction is checked a second time. If a step
+fails, that part says "not scored" with the reason.
 
-## 技术栈
+| Folder | Contents |
+| --- | --- |
+| `backend/app` | Server, engines, scoring, points, original questions |
+| `backend/tools` | Accuracy checks and helpers |
+| `frontend/src` | The pages |
+| `docs` | Accuracy, design, private papers |
 
-### 前端
+Tests, from `backend` and `frontend`:
 
-- HTML5
-- CSS3
-- JavaScript
-- Web Speech API
-- Speech Synthesis API
+```powershell
+.\venv\Scripts\python -m pip install -r requirements-dev.txt; .\venv\Scripts\python -m pytest -q
+```
 
-### 后端
+```powershell
+npx vitest run
+```
 
-- Python
-- FastAPI
-- WebSocket
-- AsyncIO
-- HTTPX
+## Not ready yet
 
-### 大语言模型
+- A Windows installer
+- Signing up with a phone number: the pages are ready, but text messages need a paid service
+- Using one profile on several computers
+- Speaking bands checked against real examiners
 
-- Qwen-Turbo
-- Alibaba Cloud DashScope
-- OpenAI Compatible API
+## Credits and licences
 
----
+| Part | Licence |
+| --- | --- |
+| [Whisper small.en](https://huggingface.co/openai/whisper-small.en), [Kokoro 82M](https://huggingface.co/hexgrad/Kokoro-82M), [wav2vec2 phonemes](https://huggingface.co/facebook/wav2vec2-lv-60-espeak-cv-ft), [Qwen 3.5 4B](https://huggingface.co/Qwen/Qwen3.5-4B) | Apache 2.0 |
+| faster-whisper, FastAPI, ONNX Runtime, React, Motion | MIT |
+| phonemizer (with eSpeak NG) | GPL 3.0 or later |
+| Barlow font | SIL Open Font License 1.1 |
+| [speechocean762](https://www.openslr.org/101), used only for measuring and tuning | see its page |
 
-## 应用场景
+This project has no licence of its own yet, so all rights are reserved for now.
 
-- 英语口语练习
-- 求职面试训练
-- 商务英语交流
-- 日常英语提升
-- 自主学习与评测
+IELTS is a registered trade mark of its owners. Viva is an independent student project and is not
+affiliated with or approved by them.
 
----
+## Author
 
-## 作者
+**AKAYED MD MAZHARUL ISLAM**, Artificial Intelligence, Shanghai University of Engineering Science
 
-**AKAYED MD MAZHARUL ISLAM**  
-Artificial Intelligence  
-Shanghai University of Engineering Science
-
-Qiniu × XEngineer Summer Bootcamp Participant
-
----
+AI tools helped to write the code and the texts.
